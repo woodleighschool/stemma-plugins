@@ -1,5 +1,12 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["local>woodleighschool/.github:renovate-config"],
+  packageRules: [
+    {
+      matchPackageNames: ["github.com/woodleighschool/stemma", "woodleighschool/stemma"],
+      groupName: "Stemma",
+      automerge: false,
+    },
+  ],
   postUpdateOptions: ["gomodTidy", "gomodUpdateImportPaths"],
 }

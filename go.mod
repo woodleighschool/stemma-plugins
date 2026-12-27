@@ -6,7 +6,7 @@ require (
 	github.com/invopop/jsonschema v0.14.0
 	github.com/sigstore/sigstore v1.11.4
 	github.com/theupdateframework/go-tuf/v2 v2.6.0
-	github.com/woodleighschool/stemma v0.12.5-0.20261225225418-4d81af2c922f
+	github.com/woodleighschool/stemma v0.13.0
 	howett.net/plist v1.0.1
 )
 

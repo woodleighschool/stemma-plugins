@@ -43,8 +43,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/theupdateframework/go-tuf/v2 v2.6.0 h1:HgItE9Zix8C4W5s9yHLqX7IcEvnfFcbfDPEcqt7ylH4=
 github.com/theupdateframework/go-tuf/v2 v2.6.0/go.mod h1:trDxSoaXyN3mP0vrWMCQ12KS+y3pcB+wwQ93fRNluIw=
-github.com/woodleighschool/stemma v0.12.5-0.20261225225418-4d81af2c922f h1:4BqEm79nfjnJZQz0i6ybExticQS4qRXepMfYO5FHyUA=
-github.com/woodleighschool/stemma v0.12.5-0.20261225225418-4d81af2c922f/go.mod h1:DSDTF/V8TC7OQ7UbKfPStcJcOnaAN92F2K6Q3BFjBhk=
+github.com/woodleighschool/stemma v0.13.0 h1:7jmHafyPyiJYDzE2nNkQ74tfnjQTnrvzK0ITvPqF0Yc=
+github.com/woodleighschool/stemma v0.13.0/go.mod h1:k1nmF++2ff14PEeHyxA0InvaYjL2ufajdf9LqU6OWs8=
 github.com/yosida95/uritemplate/v3 v3.0.2 h1:Ed3Oyj9yrmi9087+NczuL5BwkIc4wvTb5zIM+UJPGz4=
 github.com/yosida95/uritemplate/v3 v3.0.2/go.mod h1:ILOh0sOhIJR3+L/8afwt/kE++YT040gmv5BQTMR2HP4=
 github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 h1:ilQV1hzziu+LLM3zUTJ0trRztfwgjqKnBWNtSRkbmwM=
