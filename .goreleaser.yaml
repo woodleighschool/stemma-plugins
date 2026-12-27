@@ -1,0 +1,60 @@
+---
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+project_name: stemma-plugins
+
+before:
+  hooks:
+    - mise run notices
+
+builds:
+  - &plugin
+    id: downloads
+    main: ./cmd/downloads
+    binary: plugin
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+  - <<: *plugin
+    id: fleetd
+    main: ./cmd/fleetd
+
+archives:
+  - id: downloads
+    ids: [downloads]
+    formats: [tar.zst]
+    name_template: "downloads_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - third_party_licenses/downloads/**/*
+      - &go-license
+        src: "{{ .Env.GOROOT }}/LICENSE"
+        dst: third_party_licenses/go
+        strip_parent: true
+  - id: fleetd
+    ids: [fleetd]
+    formats: [tar.zst]
+    name_template: "fleetd_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - third_party_licenses/fleetd/**/*
+      - src: internal/fleetd/assets/FLEET-LICENSE
+        dst: third_party_licenses/fleet
+        strip_parent: true
+      - *go-license
+
+checksum:
+  name_template: "{{ .ProjectName }}_{{ .Version }}_checksums.txt"
+  algorithm: sha256
+
+release:
+  mode: keep-existing
+  replace_existing_artifacts: true
+
+changelog:
+  disable: true

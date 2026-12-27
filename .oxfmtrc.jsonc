@@ -1,0 +1,11 @@
+{
+  "ignorePatterns": [
+    "CHANGELOG.md",
+    ".release-please-manifest.json",
+    "internal/fleetd/assets/**",
+    "build/**",
+    "dist/**",
+    "third_party_licenses/**",
+  ],
+  "printWidth": 100,
+}

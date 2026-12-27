@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+for plugin in downloads fleetd; do
+  go-licenses save "./cmd/$plugin" --save_path "third_party_licenses/$plugin" --force \
+    --ignore github.com/woodleighschool/stemma-plugins
+done

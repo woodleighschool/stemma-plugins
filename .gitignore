@@ -1,0 +1,8 @@
+/build/
+/dist/
+/third_party_licenses/
+go.work
+go.work.sum
+.mise.local.toml
+.mise.local.lock
+.DS_Store
