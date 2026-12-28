@@ -43,6 +43,7 @@ run = ["golangci-lint run", "arbitre --shellcheck="]
 run = ["go fmt ./...", "oxfmt"]
 
 [tasks.fmt-check]
+shell = "sh -ec"
 run = '''
 oxfmt --check
 unformatted=$(gofmt -l .) || exit 1

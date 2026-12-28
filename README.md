@@ -1,4 +1,4 @@
-# Stemma Plugins
+# stemma-plugins
 
 [Stemma](https://github.com/woodleighschool/stemma) plugins for finding vendor installers and
 packaging the Fleet agent for macOS.
@@ -9,9 +9,6 @@ packaging the Fleet agent for macOS.
 | [Fleetd](docs/fleetd.md)       | Resolve Fleet components and build a macOS installation payload.           |
 
 ## 🧩 Catalogs
-
-Both plugins require Stemma's resolver interface 4. Fleetd also uses resource interface 4.
-Run `stemma plugins inspect --verify` to check the installed CLI against the selected plugins.
 
 Add the plugins you use to `spec.plugins` in `stemma.yaml`. Replace `VERSION` with a
 [release number](https://github.com/woodleighschool/stemma-plugins/releases) without the leading `v`.
@@ -43,5 +40,4 @@ Run `stemma plugins update downloads` after each rebuild.
 
 ## 📦 Releases
 
-Each release publishes a separate OCI index for each plugin. The bundles contain a native
-executable and licence notices for macOS, Linux and Windows on amd64 and arm64.
+Each plugin has its own OCI index with bundles for macOS, Linux and Windows on amd64 and arm64.

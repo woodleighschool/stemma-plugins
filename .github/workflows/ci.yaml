@@ -40,14 +40,14 @@ jobs:
         with:
           install_args: --locked go golangci-lint go:golang.org/x/vuln/cmd/govulncheck arbitre github:oxc-project/oxc
 
-      - name: Resolve Go cache
+      - name: Go Cache Paths
         id: go-cache
         run: |
           echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
           echo "modules=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
           echo "version=$(go env GOVERSION)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Go modules and build
+      - name: Cache Go
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -56,10 +56,10 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-go-${{ steps.go-cache.outputs.version }}-${{ hashFiles('go.sum') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-go-
 
-      - name: Check formatting
+      - name: Check Formatting
         run: mise run fmt-check
 
-      - name: Check module tidiness
+      - name: Check Go Modules
         run: mise run tidy-check
 
       - name: Lint
@@ -71,5 +71,5 @@ jobs:
       - name: Build
         run: mise run build
 
-      - name: Check vulnerabilities
+      - name: Check Vulnerabilities
         run: mise run vulncheck
